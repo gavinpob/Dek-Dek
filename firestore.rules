@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() 
+        && request.auth.token.email == "gavinpob@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidNews(data) {
+      return data.keys().hasAll(['id', 'title', 'content', 'image', 'date'])
+        && data.keys().size() >= 5
+        && data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 300
+        && data.content is string && data.content.size() <= 5000
+        && data.image is string && data.image.size() <= 2048
+        && data.date is string && data.date.size() <= 100;
+    }
+
+    function isValidGallery(data) {
+      return data.keys().hasAll(['id', 'image', 'caption', 'date'])
+        && data.keys().size() >= 4
+        && data.id is string && data.id.size() <= 128
+        && data.image is string && data.image.size() <= 2048
+        && data.caption is string && data.caption.size() <= 1000
+        && data.date is string && data.date.size() <= 100;
+    }
+
+    function isValidSchoolInfo(data) {
+      return data.keys().hasAll(['name', 'englishName', 'vision', 'history', 'phone', 'email', 'address', 'directorName', 'directorImage', 'directorMessage', 'mapEmbedUrl'])
+        && data.name is string && data.name.size() <= 200
+        && data.englishName is string && data.englishName.size() <= 200
+        && data.vision is string && data.vision.size() <= 1000
+        && data.history is string && data.history.size() <= 5000
+        && data.phone is string && data.phone.size() <= 50
+        && data.email is string && data.email.size() <= 100
+        && data.address is string && data.address.size() <= 500
+        && data.directorName is string && data.directorName.size() <= 200
+        && data.directorImage is string && data.directorImage.size() <= 2048
+        && data.directorMessage is string && data.directorMessage.size() <= 3000
+        && data.mapEmbedUrl is string && data.mapEmbedUrl.size() <= 2048;
+    }
+
+    match /news/{newsId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidNews(request.resource.data) && isValidId(newsId);
+      allow delete: if isAdmin() && isValidId(newsId);
+    }
+
+    match /gallery/{galleryId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidGallery(request.resource.data) && isValidId(galleryId);
+      allow delete: if isAdmin() && isValidId(galleryId);
+    }
+
+    match /school_info/{infoId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidSchoolInfo(request.resource.data) && isValidId(infoId);
+      allow delete: if isAdmin() && isValidId(infoId);
+    }
+  }
+}

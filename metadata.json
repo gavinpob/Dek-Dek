@@ -1,0 +1,6 @@
+{
+  "name": "School PR Website",
+  "description": "A modern, responsive single-page public relations website for schools, featuring news, activity gallery, general school information, and an admin management panel secured with Google Authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

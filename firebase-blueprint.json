@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "NewsItem": {
+      "title": "NewsItem",
+      "description": "A public relations news item or update of the school",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "image": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "title", "content", "image", "date"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "An activity gallery item showcasing school life",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "image": { "type": "string" },
+        "caption": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "image", "caption", "date"]
+    },
+    "SchoolInfo": {
+      "title": "SchoolInfo",
+      "description": "General school information and director's message",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "englishName": { "type": "string" },
+        "vision": { "type": "string" },
+        "history": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "directorName": { "type": "string" },
+        "directorImage": { "type": "string" },
+        "directorMessage": { "type": "string" },
+        "mapEmbedUrl": { "type": "string" },
+        "socialFb": { "type": "string" },
+        "socialYoutube": { "type": "string" },
+        "socialLine": { "type": "string" }
+      },
+      "required": ["name", "englishName", "vision", "history", "phone", "email", "address", "directorName", "directorImage", "directorMessage", "mapEmbedUrl"]
+    }
+  },
+  "firestore": {
+    "/news/{newsId}": {
+      "schema": "NewsItem",
+      "description": "Collection of public relation news items"
+    },
+    "/gallery/{galleryId}": {
+      "schema": "GalleryItem",
+      "description": "Collection of gallery activity items"
+    },
+    "/school_info/{infoId}": {
+      "schema": "SchoolInfo",
+      "description": "Collection containing general school information"
+    }
+  }
+}
